@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-module="m3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Bringing people with you</title>
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./player.css">
+<script type="module" src="./player.js"></script>
+</head>
+<body>
+<main class="wo" id="wo" aria-labelledby="woTitle">
+  <h1 class="sr" id="woTitle">Module 3: Bringing people with you</h1>
+  <div class="stage" id="stage">
+    <video id="v" playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback nofullscreen" poster="./poster.jpg" aria-describedby="woHint">
+      <source src="./video.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="./captions.en.vtt">
+      <track kind="captions" srclang="fr" label="Français" src="./captions.fr.vtt">
+      <track kind="chapters" srclang="en" src="./chapters.en.vtt">
+      <track kind="chapters" srclang="fr" src="./chapters.fr.vtt">
+    </video>
+    <div class="cap" id="cap" aria-hidden="true"></div>
+    <button class="bigplay" id="bigplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg><span id="bigLabel">Play</span></button>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </div>
+  <div class="bar" role="group" aria-label="Video controls">
+    <button class="ic" id="play" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <button class="ic" id="back" type="button" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg><span class="n">10</span></button>
+    <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Video position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
+      <div class="track" id="track"><div class="locked"></div><div class="watched" id="watched"></div><div class="played" id="played"></div><div class="flag" id="flag"></div><div class="thumb" id="thumb"></div></div>
+    </div>
+    <span class="time" id="time" aria-hidden="true">0:00 / 0:00</span>
+    <button class="tx" id="speed" type="button" aria-label="Speed 1 times">1×</button>
+    <button class="tx" id="cc" type="button" aria-pressed="true">CC</button>
+    <button class="tx" id="tr" type="button" aria-expanded="false" aria-controls="transcript">Transcript</button>
+    <button class="ic" id="fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5v2H6v3zm10-5h6v5h-2V6h-4zM4 15h2v3h3v2H4zm14 3v-3h2v5h-5v-2z"/></svg></button>
+  </div>
+  <p class="hint" id="woHint">You can pause, rewind and replay anything you have watched. New parts open as you watch them.</p>
+  <nav class="chapters" aria-labelledby="chTitle"><h2 class="sr" id="chTitle">Chapters</h2><ol id="chapters"></ol></nav>
+  <section class="transcript" id="transcript" hidden aria-labelledby="trTitle"><h2 id="trTitle">Transcript</h2><ol id="cues"></ol></section>
+</main>
+</body>
+</html>

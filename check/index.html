@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skip checks in this browser</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="./harness.css">
+<script type="module" src="./harness.js"></script>
+</head>
+<body>
+<main class="h">
+  <div class="hl">
+    <p class="lead">Runs on the module 1 Web Object below, with an in-memory SCORM 2004 LMS. Nothing is saved.</p>
+    <div class="go">
+      <button type="button" id="run">Run the checks</button>
+      <label class="lbl"><input type="checkbox" id="long"> Include completion and review (adds about 30 s)</label>
+    </div>
+    <p id="summary" class="sum" role="status" aria-live="polite"></p>
+    <iframe id="wo" title="Module 1 player under test" allow="autoplay; fullscreen"></iframe>
+  </div>
+  <div class="hr" tabindex="0" role="region" aria-label="Check results">
+    <table>
+      <caption class="sr">Results of the checks run in this browser</caption>
+      <thead><tr><th scope="col">Group</th><th scope="col">Check</th><th scope="col">Result</th><th scope="col">What the video reported</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

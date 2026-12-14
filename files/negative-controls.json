@@ -1,0 +1,38 @@
+{
+ "gate opens everything": [
+  "868 skips through",
+  "7731 s to rewatch after relaunch"
+ ],
+ "no speed cap": [
+  "10768 s credited above 1.5x",
+  "287 speed changes above 1.5x",
+  "32554 s to rewatch after relaunch",
+  "345 rewinds refused"
+ ],
+ "progress not restored": [
+  "718 reviews refused after relaunch",
+  "73579 s to rewatch after relaunch",
+  "46 rewinds refused"
+ ],
+ "commit only when the page hides": [
+  "7961 s to rewatch after relaunch",
+  "6 rewinds refused"
+ ],
+ "saving stops once complete": [
+  "11 reviews refused after relaunch",
+  "483 s to rewatch after relaunch"
+ ],
+ "seek slack of 30 s": [
+  "99 skips through",
+  "352 s to rewatch after relaunch"
+ ],
+ "complete 5 s early": [
+  "137 s credited unplayed",
+  "62 false completions"
+ ],
+ "credits any forward step": [
+  "23793 s credited above 1.5x",
+  "143 speed changes above 1.5x",
+  "316 s to rewatch after relaunch"
+ ]
+}

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rewind-but-no-skip video for Storyline 360 and Workday</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#panels">Skip to the content</a>
+<header class="top">
+  <div class="topin">
+    <p class="who">For a whiteboard video studio's Storyline course on Workday. <span>Fictional end client: Halden &amp; Oake, course "Leading Through Change". The four videos are 40-second stand-ins drawn for this page.</span></p>
+    <h1>Rewind anything already watched. <span class="nowrap">Nothing past it.</span></h1>
+    <p class="lede">A Storyline 360 Web Object that replaces the native player for your module videos: pause, rewind and move freely through what the learner has seen, never ahead; free seeking once a module is complete; progress saved to the LMS while they watch, so a relaunch from Workday picks up at the same second.</p>
+    <p class="proof" id="proof">Measured: 49 of 49 checks pass in Chrome on the real player; across 1,851 simulated skip attempts by four routes, 0 got through; 6,747 rewinds, 1 refused (a session lost without warning).</p>
+  </div>
+</header>
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-course" aria-controls="p-course" aria-selected="true">Try the course</button>
+    <button role="tab" id="tab-tests" aria-controls="p-tests" aria-selected="false" tabindex="-1">Skip tests</button>
+    <button role="tab" id="tab-storyline" aria-controls="p-storyline" aria-selected="false" tabindex="-1">Inside Storyline</button>
+    <button role="tab" id="tab-workday" aria-controls="p-workday" aria-selected="false" tabindex="-1">Workday &amp; SCORM</button>
+    <button role="tab" id="tab-assessment" aria-controls="p-assessment" aria-selected="false" tabindex="-1">Assessment plan</button>
+    <button role="tab" id="tab-files" aria-controls="p-files" aria-selected="false" tabindex="-1">Files &amp; notes</button>
+  </div>
+</nav>
+<main id="panels" tabindex="-1">
+
+<section class="panel" id="p-course" role="tabpanel" aria-labelledby="tab-course">
+  <div class="coursegrid">
+    <div class="courseframe">
+      <iframe id="courseFrame" title="Course: Leading Through Change (Storyline stand-in)" allow="fullscreen; autoplay"></iframe>
+    </div>
+    <aside class="lms" aria-labelledby="lmsH">
+      <h2 id="lmsH">What the LMS holds</h2>
+      <p class="small">This page plays Workday's part with scorm-again, an open-source SCORM runtime, and keeps the learner record in this browser so you can close the tab and come back.</p>
+      <div class="lmsrow">
+        <label for="scormVersion">Package</label>
+        <select id="scormVersion"><option value="2004">SCORM 2004 4th Edition</option><option value="1.2">SCORM 1.2</option></select>
+      </div>
+      <dl class="kv" id="lmsKv"></dl>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Video progress objectives">
+        <table class="objtable"><caption>Video progress, one objective per module</caption>
+          <thead><tr><th scope="col">Objective</th><th scope="col">Watched</th><th scope="col">Status</th></tr></thead>
+          <tbody id="objRows"></tbody></table>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn" id="relaunch">Exit and relaunch</button>
+        <button type="button" class="btn ghost" id="newLearner">Start as a new learner</button>
+      </div>
+      <h3>Last calls from the course</h3>
+      <ol class="log" id="lmsLog" aria-live="off"></ol>
+    </aside>
+  </div>
+  <div class="tryit">
+    <h2>Things to try</h2>
+    <ol class="trylist">
+      <li><strong>Drag past the yellow flag</strong> on the seek bar, or press End on it. The video goes back to the flag and says why.</li>
+      <li><strong>Rewind</strong> with the 10-second button, a chapter you have reached, or a line in the transcript. All of it works during the first viewing.</li>
+      <li><strong>Right-click the video.</strong> Chrome normally offers "Show controls", which brings back a native seek bar; the menu is gone, and the check holds even if controls come back another way.</li>
+      <li><strong>Close this tab halfway through a module</strong>, open the page again and press Resume. The video starts within a few seconds of where you stopped, read back from the LMS.</li>
+      <li><strong>Finish a module</strong>: the next one opens, its card shows Completed, and the seek bar and 2× speed open up for review, also after a relaunch.</li>
+      <li><strong>Switch to FR</strong>: captions, chapters, transcript and messages follow the course language variable.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="panel" id="p-tests" role="tabpanel" aria-labelledby="tab-tests" hidden>
+  <h2>Run the skip checks in your own browser</h2>
+  <p class="intro">The frame below loads the module 1 Web Object with an in-memory LMS, plays a few seconds, then tries every route past the frontier and every allowed move, reading the result off the video element itself. Nothing in it is mocked except the LMS server.</p>
+  <iframe class="checkframe" id="checkFrame" title="Skip checks running in this browser" allow="autoplay; fullscreen"></iframe>
+  <h2>Results from headless Chrome</h2>
+  <p class="intro" id="browserIntro"></p>
+  <div class="tablewrap tall" tabindex="0" role="region" aria-label="Chrome results">
+    <table id="browserTable"><caption class="sr">Checks run in Chrome with real mouse and keyboard input</caption><thead><tr><th scope="col">Group</th><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead><tbody></tbody></table>
+  </div>
+  <h2>Five ways to guard the same video, one set of learners</h2>
+  <p class="intro">Seeded simulation: 600 learners, 4 modules of 5 to 8 minutes (assumed lengths), 276 hours of viewing. Learners rewind, review, try to skip by the seek bar, the keyboard, re-enabled native controls and script, ask for up to 4× speed, and leave mid-video (most by closing the tab, some by losing the session with no warning). An auditor that reads only what the media model actually played scores each approach.</p>
+  <div class="charts" id="simCharts"></div>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Simulation results">
+    <table id="simTable"><caption class="sr">Simulation results by approach</caption><thead></thead><tbody></tbody></table>
+  </div>
+  <p class="small" id="simNote"></p>
+</section>
+
+<section class="panel" id="p-storyline" role="tabpanel" aria-labelledby="tab-storyline" hidden>
+  <h2>How it sits in your .story file</h2>
+  <p class="intro">Each module slide holds one Web Object (Insert, Web Object, pick the folder). The video, captions and player travel inside that folder, so Storyline publishes them with the course and the LMS hosts them on its own domain. Everything else stays native Storyline: your landing page, menu, conclusion, layers and triggers.</p>
+  <figure class="diagram">
+    <div class="dgscroll" tabindex="0" role="region" aria-label="Diagram, scrolls sideways on small screens">
+    <svg viewBox="0 0 980 360" role="img" aria-labelledby="dgT dgD">
+      <title id="dgT">Where the pieces talk to each other</title>
+      <desc id="dgD">The Storyline module slide contains the Web Object. The Web Object reads and sets Storyline variables through parent.GetPlayer. Storyline triggers react to the variables: unlock the next module, enable Next, complete the course. Storyline sends its own resume data to the LMS after each slide. The Web Object writes one SCORM objective per module to the LMS API while the learner watches.</desc>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahead"/></marker></defs>
+      <g class="dg">
+        <rect x="20" y="30" width="420" height="300" rx="10" class="box sl"/>
+        <text x="40" y="62" class="h">Storyline 360 module slide</text>
+        <rect x="45" y="85" width="370" height="150" rx="8" class="box wo"/>
+        <text x="65" y="115" class="h">Web Object: the player</text>
+        <text x="65" y="142">video, captions, chapters, transcript</text>
+        <text x="65" y="166">seek gate: rewind yes, skip ahead no</text>
+        <text x="65" y="190">speed up to 1.5× until complete</text>
+        <text x="65" y="214">commits progress every 20 s, on pause, on close</text>
+        <text x="45" y="272" class="m">Triggers on M1_Complete … M4_Complete:</text>
+        <text x="45" y="296">unlock next module, enable Next, menu ticks,</text>
+        <text x="45" y="318">Complete course when all four are true</text>
+        <rect x="560" y="30" width="400" height="300" rx="10" class="box lms"/>
+        <text x="580" y="62" class="h">LMS (Workday Learning)</text>
+        <text x="580" y="98" class="m">SCORM API: API_1484_11 or API</text>
+        <text x="580" y="134">cmi.suspend_data + cmi.location</text>
+        <text x="580" y="156" class="s">Storyline's own resume data, sent after each slide</text>
+        <text x="580" y="196">cmi.objectives: video-m1 … video-m4</text>
+        <text x="580" y="218" class="s">progress_measure, completion_status, description</text>
+        <text x="580" y="258">cmi.completion_status</text>
+        <text x="580" y="280" class="s">set by Storyline's Complete course trigger</text>
+        <path d="M415 196 H552" class="arr" marker-end="url(#ah)"/><text x="452" y="186" class="s">objectives, Commit</text>
+        <path d="M440 134 H552" class="arr d" marker-end="url(#ah)"/><text x="452" y="124" class="s">after each slide</text>
+        <path d="M230 235 V252" class="arr" marker-end="url(#ah)"/>
+      </g>
+    </svg>
+    </div>
+    <figcaption>The player never writes Storyline's suspend data and never sets course completion: Storyline keeps doing both. The objectives are extra records, which is why a mid-video relaunch can resume to the second.</figcaption>
+  </figure>
+  <div class="twocol">
+    <div>
+      <h3>Variables (create once, per module)</h3>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Storyline variables">
+        <table><thead><tr><th scope="col">Variable</th><th scope="col">Type</th><th scope="col">Set by</th><th scope="col">Used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>M1_Complete</code></td><td>True/False</td><td>player</td><td>unlock module 2, enable Next, menu tick</td></tr>
+          <tr><td><code>M1_Percent</code></td><td>Number</td><td>player</td><td>menu progress bar</td></tr>
+          <tr><td><code>M1_Frontier</code></td><td>Number</td><td>player</td><td>"Resume at 2:05" text; backup copy of progress</td></tr>
+          <tr><td><code>Lang</code></td><td>Text</td><td>your language buttons</td><td>captions, transcript, messages in the player</td></tr>
+        </tbody></table>
+      </div>
+      <p class="small">Same three per module: M2_…, M3_…, M4_…. The new <code>getVar</code>/<code>setVar</code> names from Storyline's March 2025 JavaScript API and the older <code>GetPlayer().GetVar</code> both work from the Web Object.</p>
+    </div>
+    <div>
+      <h3>Why a Web Object and not the native video plus JavaScript</h3>
+      <ul class="ticks">
+        <li>The conditional seekbar ("Allow drag after completion") locks the seekbar on first view, so rewinding is blocked too: that is the behaviour your client rejected.</li>
+        <li>Storyline's advanced JavaScript API moves, styles and animates objects and controls the timeline, but documents no way to read or set a video's playback position, and lists audio as unsupported.</li>
+        <li>Storyline sends resume data after each slide. A variable set in the middle of a 12-minute video slide is not in the LMS until the learner leaves the slide.</li>
+        <li>A Web Object owns its &lt;video&gt;, so every route to a new position (bar, keyboard, native controls, script) passes the same check, and the player can commit its own record.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Folder Storyline publishes for each module</h3>
+  <pre class="code" tabindex="0" aria-label="Web Object folder layout"><code>wo/m1/
+  index.html        player page (no inline script or style)
+  player.js         controls, Storyline bridge, LMS commits
+  player.css        brand tokens at the top: colours, type, radius
+  gate.mjs          the rewind-but-no-skip rules (unit-tested)
+  progress.mjs      SCORM 1.2 and 2004 objective read and write
+  captions.mjs      WebVTT for captions, chapters, transcript
+  module.js         id, title, chapter times, variable prefix M1
+  video.mp4         your MP4 (H.264, keyframe every second)
+  captions.en.vtt   captions.fr.vtt   chapters.en.vtt   chapters.fr.vtt
+  poster.jpg  fonts.css  + brand fonts</code></pre>
+  <h3>Triggers to add</h3>
+  <ol class="steps">
+    <li>On the menu slide: change the state of Module 2's button to Normal when <code>M1_Complete</code> is True (and so on for 3 and 4); show the tick state when each <code>Mx_Complete</code> is True.</li>
+    <li>On each module slide: Next is Disabled until <code>Mx_Complete</code> changes to True, then Normal.</li>
+    <li>On the last module slide: Complete course when <code>M4_Complete</code> changes, if all four are True. Publish with Completed/Incomplete reporting.</li>
+    <li>Player properties: turn the built-in seekbar off for these slides (the Web Object has its own) and keep resume on, Always resume or Prompt.</li>
+  </ol>
+</section>
+
+<section class="panel" id="p-workday" role="tabpanel" aria-labelledby="tab-workday" hidden>
+  <h2>Publishing for Workday Learning</h2>
+  <div class="twocol">
+    <div>
+      <h3>Settings I would publish with</h3>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Publish settings">
+        <table><thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Why</th></tr></thead><tbody>
+          <tr><td>LMS</td><td>SCORM 2004, 4th Edition</td><td>Workday's own FAQ says a resumed 2nd or 3rd Edition package can show "You failed this packaged content lesson", calls it expected, and points to the 4th Edition's corrected rollup rules.</td></tr>
+          <tr><td>Reporting</td><td>Completed / Incomplete</td><td>No quiz in this course; success stays unknown, completion carries the result. Passed/Incomplete when the next course adds scored quizzes.</td></tr>
+          <tr><td>Tracking</td><td>Complete course trigger</td><td>Fires when all four modules are complete, not on a slide count.</td></tr>
+          <tr><td>Resume</td><td>Always resume</td><td>Storyline's resume plus the player's own objectives.</td></tr>
+          <tr><td>Workday lesson</td><td>Enable Completion Without Exit</td><td>By default Workday updates the lesson status when the learner exits; with this on, it updates as soon as the package reports completion.</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div>
+      <h3>Workday facts that shape the build</h3>
+      <ul class="ticks">
+        <li>Supported: AICC 2.x, SCORM 1.2 and SCORM 2004 2nd to 4th Edition. Zip up to 4 GB, extracted up to 20 GB and 100,000 files.</li>
+        <li>Packaged content opens in a pop-up with its own session. It ends after 4 hours without activity or 18 hours at most for content hosted in Workday, with "A fatal error has occurred, communication with the server has been lost." On mobile, backgrounding the browser can end it.</li>
+        <li>Completion comes only from the package; Workday's Enhanced Tracking Completion (on by default) recovers some completions lost to network problems.</li>
+        <li>SCORM 1.2 caps suspend data at 4,096 characters, and Storyline's own resume data counts against it; 2004 3rd and 4th Edition allow 64,000.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>What the player adds to the learner record</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Data the player adds">
+    <table id="budgetTable"><thead><tr><th scope="col">Item</th><th scope="col">This build</th><th scope="col">Limit</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="small">Workday refreshes the content session on package activity; while a video plays, the 20-second commits are that activity. Not measured here: a Workday tenant. The first assessment step runs the same package in SCORM Cloud and in your Workday sandbox.</p>
+</section>
+
+<section class="panel" id="p-assessment" role="tabpanel" aria-labelledby="tab-assessment" hidden>
+  <h2>The paid assessment of your existing project</h2>
+  <p class="intro">You send the .story file, the four MP4s, the brand guidelines and your client's feedback under NDA. You get back written findings and this player working inside your own file, on module 1, published and tested in SCORM Cloud.</p>
+  <div class="checkgrid" id="assessList"></div>
+  <h3>Test matrix for the full build</h3>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Test matrix">
+    <table id="matrix"><thead><tr><th scope="col">Where</th><th scope="col">Browsers and devices</th><th scope="col">What is checked</th></tr></thead><tbody>
+      <tr><td>SCORM Cloud</td><td>Chrome, Edge, Firefox, Safari on macOS</td><td>completion, resume mid-video, every skip route, review after completion, suspend data size</td></tr>
+      <tr><td>Workday sandbox</td><td>Chrome and Edge on Windows, Safari on macOS</td><td>lesson status with and without exit, relaunch, 4-hour idle, pop-up blocker</td></tr>
+      <tr><td>Workday mobile web</td><td>Safari on iPad and iPhone, Chrome on Android</td><td>inline playback, captions, full-screen behaviour, backgrounding</td></tr>
+      <tr><td>Accessibility</td><td>NVDA with Chrome, VoiceOver with Safari, keyboard only</td><td>names and states of every control, focus order, captions, contrast against the brand palette</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="panel" id="p-files" role="tabpanel" aria-labelledby="tab-files" hidden>
+  <div class="twocol">
+    <div>
+      <h2>Downloads</h2>
+      <ul class="files" id="fileList"></ul>
+    </div>
+    <div>
+      <h2>How this page works</h2>
+      <p>The Course tab is a stand-in for your Storyline output: an HTML course shell that offers the same GetPlayer API Storyline offers a Web Object and saves its own resume data after each slide, as Storyline does. The four Web Objects inside it are the deliverable code, unchanged. The LMS is scorm-again in this browser. Every number on the page is read from results files written by the scripts in the kit.</p>
+      <h2>Measured</h2>
+      <ul id="measuredList"></ul>
+      <h2>Not measured</h2>
+      <ul id="notMeasuredList"></ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">Prepared by Santiago</footer>
+</body>
+</html>
